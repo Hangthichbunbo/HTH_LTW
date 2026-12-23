@@ -1,15 +1,32 @@
-@model IEnumerable<HoangThuHang_241230719.Models.HangHoa>
-<div class="content">
-    <div class="content_top">
-        <div class="heading">
-            <h3>HOANG THU HANG</h3>
-        </div>
-        <div class="see">
-            <p><a asp-action="Create">Thêm Hàng Hóa Mới</a></p>
-        </div>
-        <div class="clear"></div>
-    </div>
-    <div class="section group" id="main-content">
-        <partial name="_HangHoaPartial" model="Model" />
-    </div>
+﻿@model IEnumerable<HoangThuHang_241230719.Models.HangHoa>
+<div class="main">
+	<div class="content">
+		<div class="content_top">
+			<div class="heading">
+				<h3>HOANG THU HANG</h3>
+			</div>
+			<div class="see">
+				<p><a  asp-action="Create">Them hang hoa moi</a></p>
+			</div>
+			<div class="clear"></div>
+		</div>
+		<div class="section group" id="main-content">
+			@foreach (var item in Model)
+			{
+				<div class="grid_1_of_4 images_1_of_4">
+					<a href="#"><img src="~/images/@item.Anh" alt="@item.TenHang" /></a>
+					<h2>@item.TenHang</h2>
+					<div class="price-details">
+						<div class="price-number">
+							<p><span class="rupees">@item.Gia</span></p>
+						</div>
+						<div class="add-cart">
+							<h4><a href="#">Add to Cart</a></h4>
+						</div>
+						<div class="clear"></div>
+					</div>
+				</div>
+			}	
+		</div>
+	</div>
 </div>

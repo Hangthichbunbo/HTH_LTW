@@ -12,7 +12,7 @@ namespace HoangThuHang_241230719
             builder.Services.AddControllersWithViews();
 
             builder.Services.AddDbContext<QlhangHoaContext>(options =>
-                options.UseSqlServer("Server=(localdb)\\mssqllocaldb;  Database=QLHangHoa; Trusted_Connection=True; TrustServerCertificate=True;"));
+                options.UseSqlServer("Server=(localdb)\\mssqllocaldb; Database=QLHangHoa; Trusted_Connection=True; TrustServerCertificate=True;"));
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.

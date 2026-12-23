@@ -1,0 +1,16 @@
+﻿@model IEnumerable<HoangThuHang_CNTT2_241230719.Models.PhanLoai>
+
+<li>
+    <a href="#">Hoàng Thu Hằng - CNTT2</a>
+</li>
+
+@foreach (var item in Model)
+{
+    <li>
+        <a href="#"
+           class="menu-phanloai"
+           data-id="@item.MaPhanLoai">
+            @item.PhanLoaiChinh
+        </a>
+    </li>
+}

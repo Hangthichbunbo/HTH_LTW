@@ -2,6 +2,7 @@ using HoangThuHang_241230719.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc.Rendering;
+
 namespace HoangThuHang_241230719.Controllers
 {
     public class HomeController : Controller
@@ -11,7 +12,6 @@ namespace HoangThuHang_241230719.Controllers
         {
             _context = context;
         }
-
         public IActionResult Index()
         {
             var listHangHoa = _context.HangHoas.Where(h => h.Gia >= 100).ToList();
@@ -36,7 +36,7 @@ namespace HoangThuHang_241230719.Controllers
         [HttpGet]
         public IActionResult Create()
         {
-            ViewBag.MaLoai = new SelectList(_context.LoaiHangs, nameof(LoaiHang.MaLoai), nameof(LoaiHang.TenLoai));
+            ViewBag.Maloai = new SelectList(_context.LoaiHangs, "MaLoai", "TenLoai");
             return View();
         }
         [HttpPost]
@@ -49,7 +49,7 @@ namespace HoangThuHang_241230719.Controllers
                 _context.SaveChanges();
                 return RedirectToAction("Index");
             }
-            ViewBag.MaLoai = new SelectList(_context.LoaiHangs, nameof(LoaiHang.MaLoai), nameof(LoaiHang.TenLoai), hangHoa.MaLoai);
+            ViewBag.MaLoai = new SelectList(_context.LoaiHangs, "MaLoai", "TenLoai", hangHoa.MaLoai);
             return View(hangHoa);
         }
     }

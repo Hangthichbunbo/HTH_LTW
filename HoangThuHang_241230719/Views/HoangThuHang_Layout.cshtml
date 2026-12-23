@@ -1,0 +1,29 @@
+﻿<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" value="null-xxx xxx xxx 241 20x" version="2024-12-xx">
+    <meta name="keywords" content="MD5-0634a4e633959617b83b92752b72d1f1" />
+    <title>@ViewData["Title"]| Spike Admin</title>
+    <link rel="shortcut icon" type="image/png" href="~/images/logos/favicon.png" />
+    <link rel="stylesheet" href="~/css/styles.min.css" />
+</head>
+
+<body>
+    <div class="page-wrapper" id="main-wrapper" data-layout="vertical" data-navbarbg="skin6" data-sidebartype="full"
+         data-sidebar-position="fixed" data-header-position="fixed">
+        <partial name="HoaongThuHang_LeftSideBar"/>
+        <div class="body-wrapper">
+            <partial name="HoaongThuHang_Header" />
+            <main id="main" class="container-fluid">@RenderBody()</main>
+            <partial name="HoaongThuHang_Footer" />
+        </div>
+    </div>
+    <script src="~/libs/jquery/dist/jquery.min.js"></script>
+    <script src="~/libs/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/app.min.js"></script>
+</body>
+
+</html>

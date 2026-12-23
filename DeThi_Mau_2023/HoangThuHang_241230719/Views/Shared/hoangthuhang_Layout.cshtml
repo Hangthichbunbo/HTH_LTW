@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -13,32 +13,30 @@
         <main class="main">
             @RenderBody()
         </main>
-        
     </div>
-    <partial name="hoangthuhang_Footer"/>
-    @await RenderSectionAsync("Scripts", required:false)
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <partial name="hoangthuhang_Footer" />
+    @await RenderSectionAsync("Scripts", required: false)
     <script>
-            $(document).ready(function () {
-                $(".loai-hang").click(function () {
-                    var id = $(this).data("id");
+        $(document).ready(function () {
+            $(document).on("click", ".loai-hang", function () {
+                var id = $(this).data("id");
 
-                    $(".menu ul li").removeClass("active");
-                    $(this).addClass("active");
+                $(".menu ul li").removeClass("active");
+                $(this).addClass("active");
 
-                    $.ajax({
-                        url: "/Home/HangHoaByLoai",
-                        type: "GET",
-                        data: { maLoai: id },
-                        success: function (response) {
-                            $("#main-content").html(response);
-                        },
-                        error: function () {
-                            alert("Không thể tải dữ liệu sản phẩm!");
-                        }
-                    });
+                $.ajax({
+                    url: '@Url.Action("HangHoaByLoai", "Home")',
+                    type: "GET",
+                    data: { maLoai: id },
+                    success: function (response) {
+                        $("#main-content").html(response);
+                    },
+                    error: function () {
+                        alert("Khong the tai danh sach hang hoa. Vui long thu lai.");
+                    }
                 });
             });
+        });
     </script>
 </body>
 </html>
